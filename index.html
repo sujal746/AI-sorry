@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry, Meri Jaan 💌</title>
+<meta name="description" content="Ek pyara sa sorry, tumhare liye.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF2EA;
+    --paper:#FFFAF5;
+    --blush:#F3D2DD;
+    --rose:#C6577E;
+    --rose-deep:#932F52;
+    --plum:#3B1B30;
+    --ink:#4A3540;
+    --gold:#D9A441;
+    --sage:#9CAF88;
+    --line: rgba(59,27,48,0.1);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Poppins', sans-serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+  ::selection{ background:var(--blush); color:var(--rose-deep); }
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible{
+    outline:3px solid var(--gold); outline-offset:3px;
+  }
+  h1,h2{ font-family:'Fraunces', serif; color:var(--plum); font-weight:600; letter-spacing:-0.01em; }
+  .script{ font-family:'Caveat', cursive; color:var(--rose-deep); }
+  img,svg{ display:block; }
+
+  /* ---------------- Ambient drifting hearts (whole page) ---------------- */
+  #ambient{ position:fixed; inset:0; pointer-events:none; z-index:1; }
+  .drift{
+    position:absolute; bottom:-60px; opacity:0;
+    animation:driftUp linear infinite; color:var(--rose);
+  }
+  @keyframes driftUp{
+    0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:0;}
+    8%{opacity:0.35;}
+    92%{opacity:0.25;}
+    100%{ transform:translateY(-115vh) translateX(24px) rotate(20deg); opacity:0;}
+  }
+
+  /* ---------------- Footprint signature trail ---------------- */
+  #footpath{ position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+  .footprint{
+    position:absolute; width:15px; opacity:0; transform:scale(0.6);
+    transition:opacity 0.9s ease, transform 0.9s ease; color:var(--rose);
+  }
+  .footprint.show{ opacity:0.3; transform:scale(1); }
+
+  /* ---------------- Hidden note hearts (easter eggs) ---------------- */
+  .hidden-heart{
+    position:absolute;
+    font-size:20px;
+    background:none; border:none; cursor:pointer;
+    z-index:5;
+    animation:pulseHeart 2.6s ease-in-out infinite;
+    filter:drop-shadow(0 2px 4px rgba(0,0,0,0.08));
+  }
+  @keyframes pulseHeart{ 0%,100%{transform:scale(1);} 50%{transform:scale(1.18);} }
+  .heart-note{
+    position:absolute;
+    top:130%; left:50%; transform:translateX(-50%) translateY(6px) scale(0.9);
+    background:var(--plum); color:var(--paper);
+    font-family:'Caveat', cursive; font-size:1.15rem; line-height:1.35;
+    padding:12px 16px; border-radius:14px;
+    width:200px; text-align:center;
+    opacity:0; pointer-events:none;
+    transition:opacity 0.3s ease, transform 0.3s ease;
+    box-shadow:0 12px 24px rgba(0,0,0,0.18);
+  }
+  .heart-note::before{
+    content:''; position:absolute; top:-8px; left:50%; transform:translateX(-50%);
+    border-left:8px solid transparent; border-right:8px solid transparent; border-bottom:8px solid var(--plum);
+  }
+  .hidden-heart.found .heart-note{ opacity:1; transform:translateX(-50%) translateY(10px) scale(1); pointer-events:auto; }
+  .hidden-heart.found{ animation:none; }
+
+  /* ---------------- Egg counter ---------------- */
+  #egg-counter{
+    position:fixed; top:16px; right:16px; z-index:40;
+    background:var(--paper); border:1px solid var(--line);
+    padding:8px 14px; border-radius:100px;
+    font-size:0.78rem; color:var(--rose-deep); font-weight:500;
+    box-shadow:0 8px 20px rgba(59,27,48,0.1);
+    display:flex; align-items:center; gap:6px;
+  }
+
+  /* ---------------- Hero ---------------- */
+  .hero{
+    min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; position:relative; padding:24px; overflow:hidden; z-index:2;
+  }
+  .eyebrow{ font-size:13px; letter-spacing:0.28em; text-transform:uppercase; color:var(--rose-deep); margin-bottom:18px; font-weight:500; }
+  .envelope{
+    width:min(78vw, 300px); aspect-ratio:3/2; margin:0 auto 28px; position:relative; cursor:pointer;
+    filter:drop-shadow(0 18px 30px rgba(59,27,48,0.18));
+  }
+  .env-back{ position:absolute; inset:0; background:var(--rose); border-radius:10px; }
+  .env-letter{
+    position:absolute; left:6%; right:6%; top:10%; height:80%;
+    background:var(--paper); border-radius:6px; box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    transition:transform 0.7s cubic-bezier(.2,.8,.2,1);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Caveat', cursive; font-size:clamp(15px,3vw,20px); color:var(--rose-deep);
+    padding:14px; text-align:center; transform:translateY(6%);
+  }
+  .envelope.open .env-letter{ transform:translateY(-62%) scale(1.06); }
+  .env-flap{
+    position:absolute; left:0; right:0; top:0; height:56%; background:var(--rose-deep);
+    clip-path:polygon(0 0, 100% 0, 50% 100%); transform-origin:top;
+    transition:transform 0.7s cubic-bezier(.2,.8,.2,1); z-index:3;
+  }
+  .envelope.open .env-flap{ transform:rotateX(180deg); }
+  .env-shadow{ position:absolute; inset:0; clip-path:polygon(0 100%, 50% 40%, 100% 100%); background:rgba(0,0,0,0.06); }
+
+  .hero h1{ font-size:clamp(2rem, 6vw, 3.5rem); line-height:1.15; margin-bottom:14px; min-height:1.3em; }
+  .cursor-blink{ display:inline-block; width:3px; background:var(--rose-deep); margin-left:3px; animation:blink 0.9s step-end infinite; }
+  @keyframes blink{ 50%{opacity:0;} }
+  .hero p.sub{ max-width:520px; font-size:1.02rem; opacity:0.85; line-height:1.7; }
+  .tap-hint{ margin-top:20px; font-size:0.85rem; color:var(--rose-deep); opacity:0.75; }
+  .scroll-cue{ margin-top:36px; font-size:0.76rem; opacity:0.45; letter-spacing:0.15em; text-transform:uppercase; }
+
+  /* ---------------- Sorry meter ---------------- */
+  .meter-section{ padding:60px 26px 20px; text-align:center; position:relative; z-index:2; }
+  .meter-label{ font-family:'Caveat', cursive; font-size:1.6rem; color:var(--rose-deep); margin-bottom:14px; transition:all 0.3s ease; }
+  .meter-track{
+    max-width:420px; margin:0 auto; height:14px; background:var(--blush); border-radius:100px; overflow:hidden;
+    box-shadow:inset 0 2px 4px rgba(0,0,0,0.06);
+  }
+  .meter-fill{
+    height:100%; width:0%; background:linear-gradient(90deg, var(--gold), var(--rose)); border-radius:100px;
+    transition:width 0.15s linear;
+  }
+  .meter-pct{ margin-top:8px; font-size:0.8rem; opacity:0.55; }
+
+  /* ---------------- Diary entries ---------------- */
+  section.entry-wrap{ position:relative; z-index:2; max-width:760px; margin:0 auto; padding:70px 26px; }
+  .entry{
+    background:var(--paper); border-radius:22px; padding:clamp(28px,5vw,52px);
+    box-shadow:0 20px 45px rgba(59,27,48,0.08); border:1px solid var(--line);
+    opacity:0; transform:translateY(28px); transition:opacity 0.9s ease, transform 0.9s ease;
+    position:relative;
+  }
+  .entry.in{ opacity:1; transform:translateY(0); }
+  .entry-tag{ font-family:'Caveat', cursive; font-size:1.4rem; color:var(--gold); display:inline-block; margin-bottom:6px; }
+  .entry h2{ font-size:clamp(1.5rem,3.6vw,2.1rem); margin-bottom:18px; }
+  .entry p{ font-size:1.02rem; line-height:1.85; margin-bottom:14px; }
+  .entry p:last-child{ margin-bottom:0; }
+  .entry strong{ color:var(--rose-deep); font-weight:600; }
+
+  .motif-row{ display:flex; gap:12px; margin-top:22px; flex-wrap:wrap; }
+  .motif{ background:var(--blush); color:var(--rose-deep); font-size:0.8rem; padding:8px 14px; border-radius:100px; font-weight:500; display:flex; align-items:center; gap:6px; }
+
+  .robot-entry{ background:linear-gradient(155deg, var(--plum), #5A2A46); color:var(--paper); border:none; }
+  .robot-entry .entry-tag{ color:#F0C674; }
+  .robot-entry h2{ color:var(--paper); }
+  .robot-entry p{ color:#F3E3EA; opacity:0.92; }
+  .robot-entry strong{ color:#F0C674; }
+  .robot-strike{ text-decoration:line-through; text-decoration-color:var(--rose); text-decoration-thickness:2px; opacity:0.6; }
+
+  /* ---------------- Memory cards (illustrated, no real photos needed) ---------------- */
+  .memories{ position:relative; z-index:2; max-width:900px; margin:0 auto; padding:40px 26px 90px; text-align:center; }
+  .memories h2{ margin-bottom:8px; }
+  .memories .script{ font-size:1.3rem; margin-bottom:34px; display:block; }
+  .memory-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:18px; }
+  .memory-card{
+    background:var(--paper); border-radius:18px; padding:26px 18px; box-shadow:0 14px 30px rgba(59,27,48,0.08);
+    border:1px solid var(--line); transform:rotate(var(--tilt,0deg));
+    transition:transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .memory-card:hover{ transform:rotate(0deg) translateY(-6px); box-shadow:0 22px 40px rgba(59,27,48,0.14); }
+  .memory-card:nth-child(1){ --tilt:-2deg; }
+  .memory-card:nth-child(2){ --tilt:1.5deg; }
+  .memory-card:nth-child(3){ --tilt:-1deg; }
+  .memory-card:nth-child(4){ --tilt:2deg; }
+  .memory-emoji{ font-size:2.4rem; margin-bottom:10px; }
+  .memory-card p{ font-size:0.88rem; line-height:1.5; color:var(--ink); }
+
+  /* ---------------- Forgive game ---------------- */
+  .forgive-section{ position:relative; z-index:2; text-align:center; padding:40px 26px 60px; }
+  .forgive-section h2{ margin-bottom:10px; }
+  .forgive-section p.sub{ max-width:460px; margin:0 auto 34px; opacity:0.8; line-height:1.7; }
+  .forgive-btns{
+    display:flex; gap:20px; justify-content:center; align-items:center; flex-wrap:wrap;
+    position:relative; min-height:80px;
+  }
+  .btn-yes, .btn-no{
+    border:none; padding:16px 34px; border-radius:100px; font-family:'Poppins',sans-serif;
+    font-size:1rem; font-weight:500; cursor:pointer;
+  }
+  .btn-yes{
+    background:var(--rose-deep); color:var(--paper); box-shadow:0 14px 30px rgba(147,47,82,0.32);
+    transition:transform 0.25s ease, box-shadow 0.25s ease, font-size 0.25s ease, padding 0.25s ease;
+  }
+  .btn-yes:hover{ transform:translateY(-3px); box-shadow:0 18px 36px rgba(147,47,82,0.4); }
+  .btn-no{
+    background:var(--paper); color:var(--rose-deep); border:1.5px solid var(--blush);
+    position:relative; transition:transform 0.18s ease;
+  }
+
+  /* ---------------- Promises ---------------- */
+  .promises{ display:grid; gap:16px; grid-template-columns:1fr; margin:36px auto 0; max-width:560px; }
+  @media(min-width:560px){ .promises{ grid-template-columns:1fr 1fr; } }
+  .promise-card{
+    background:var(--blush); border-radius:16px; padding:16px 18px; font-size:0.92rem; line-height:1.55;
+    color:var(--rose-deep); font-weight:500; text-align:left; display:flex; gap:10px; align-items:flex-start;
+  }
+
+  /* ---------------- Final reveal modal ---------------- */
+  #finalModal{
+    position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center;
+    padding:20px; background:rgba(59,27,48,0.55); backdrop-filter:blur(4px);
+    opacity:0; pointer-events:none; transition:opacity 0.4s ease;
+  }
+  #finalModal.show{ opacity:1; pointer-events:auto; }
+  .modal-card{
+    background:var(--paper); max-width:440px; width:100%; border-radius:24px; padding:40px 32px;
+    text-align:center; box-shadow:0 30px 60px rgba(0,0,0,0.3);
+    transform:scale(0.85) translateY(20px); transition:transform 0.4s cubic-bezier(.2,.8,.2,1);
+  }
+  #finalModal.show .modal-card{ transform:scale(1) translateY(0); }
+  .modal-card .script{ font-size:1.7rem; line-height:1.4; margin-bottom:14px; }
+  .modal-card p{ font-size:0.95rem; line-height:1.7; opacity:0.85; margin-bottom:22px; }
+  .modal-close{
+    background:var(--rose-deep); color:var(--paper); border:none; padding:12px 28px; border-radius:100px;
+    font-family:'Poppins',sans-serif; font-weight:500; cursor:pointer;
+  }
+
+  footer{ position:relative; z-index:2; text-align:center; padding:36px 20px 60px; font-size:0.8rem; opacity:0.45; }
+
+  #confetti-layer{ position:fixed; inset:0; pointer-events:none; z-index:70; }
+  .confetti-piece{ position:absolute; top:-20px; border-radius:2px; }
+
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+
+<div id="egg-counter">💌 <span id="eggCount">0</span>/6 notes mile</div>
+<div id="ambient"></div>
+<div id="footpath"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="eyebrow">Ek chhoti si chitthi</p>
+  <div class="envelope" id="envelope" tabindex="0" role="button" aria-label="Chitthi kholne ke liye click karo">
+    <div class="env-shadow"></div>
+    <div class="env-back"></div>
+    <div class="env-letter">tumhare liye... khol ke dekho? 💗</div>
+    <div class="env-flap"></div>
+  </div>
+  <h1 id="typedTitle"><span id="typedText"></span><span class="cursor-blink">&nbsp;</span></h1>
+  <p class="sub">Maine kal raat aur aaj sham galti ki hai. Yeh poora page sirf tumhare liye banaya hai — aur haan, isme kuch chhupe hue surprises bhi hai. Dhyan se dekhna 👀</p>
+  <p class="tap-hint">(scroll karo, aur raaste mein chhupe dil dhoondo)</p>
+  <div class="scroll-cue">neeche aao ↓</div>
+</section>
+
+<!-- SORRY METER -->
+<section class="meter-section">
+  <div class="meter-label" id="meterLabel">Sorry-meter: filling up...</div>
+  <div class="meter-track"><div class="meter-fill" id="meterFill"></div></div>
+  <div class="meter-pct" id="meterPct">0%</div>
+</section>
+
+<!-- 1. MOOD SWINGS -->
+<section class="entry-wrap">
+  <div class="entry" data-reveal style="position:relative;">
+    <span class="entry-tag">pehli baat</span>
+    <h2>Mere mood swings ki sorry</h2>
+    <p>Kal raat aur aaj sham, pata nahi kyun, mera mood achanak se bigad gaya. Sab kuch chid-chida lagne laga, aur us frustration mein maine bina soche-samjhe tumhe bohot kuch bura-bhala bol diya.</p>
+    <p>Yeh <strong>bilkul galat</strong> tha. Tumhara isme koi kasoor nahi tha — tum sirf mere paas thi, aur maine apna gussa tum par nikal diya. Iske liye main sach mein, dil se, sorry keh raha hoon.</p>
+    <button class="hidden-heart" style="bottom:-14px; right:14px;" data-note="Tumhara gussa bhi cute lagta hai, but sorry phir bhi 🥺">💗
+      <span class="heart-note"></span>
+    </button>
+  </div>
+</section>
+
+<!-- 2. SILENT SACRIFICES -->
+<section class="entry-wrap">
+  <div class="entry" data-reveal style="position:relative;">
+    <span class="entry-tag">dusri baat</span>
+    <h2>Tumhare chhupe hue sacrifices</h2>
+    <p>Gusse mein bol toh diya, par sachai yeh hai — tum mere liye aise silent sacrifices karti ho jo shayad koi aur na kare.</p>
+    <p>Tumne apne liye earphones tak nahi liye. Wo paise tumne bacha ke rakhe, aur unhi se mere liye ek pyara sa gift khareeda. Itna hi nahi — dhoop ho ya barish, tum <strong>Zudio se Rajmahal tak, apne surveys ke dauran bhi</strong>, paidal chalti rahi, sirf isliye ki auto ke paise bach jayein aur mere birthday treat ke liye kuch save ho sake.</p>
+    <p>Aur unhi bache huye paison se, tumne mujhe itne pyaar se momos khilaye. Yeh chhoti baat nahi hai, meri jaan. Yeh pyaar hai — wo pyaar jo dikhta nahi, bas mehsoos hota hai.</p>
+    <div class="motif-row">
+      <span class="motif">🎧 earphones nahi liye</span>
+      <span class="motif">🚶‍♀️ Zudio → Rajmahal paidal</span>
+      <span class="motif">🥟 momos, pyaar se</span>
+    </div>
+    <button class="hidden-heart" style="top:-14px; left:14px;" data-note="Har kadam jo tumne paidal chala, wo main kabhi nahi bhoolunga 👣">💗
+      <span class="heart-note"></span>
+    </button>
+  </div>
+</section>
+
+<!-- 3. TIME SPEND -->
+<section class="entry-wrap">
+  <div class="entry" data-reveal style="position:relative;">
+    <span class="entry-tag">teesri baat</span>
+    <h2>Tumhari mehnat, sirf mere liye</h2>
+    <p>Mujhe lagta tha main bas aise hi bol raha hoon, par asal mein tum apne ghar ke poore busy schedule mein se, kaam ke beech mein se, time nikalti ho.</p>
+    <p>Ghar par tum time nahi de paati, isliye tum sirf mujhse thodi der milne, aur mere saath thoda sa quality time bitaane ke liye itni mehnat karke college aati ho. Yeh main halke mein nahi lena chahta — kabhi nahi.</p>
+    <button class="hidden-heart" style="bottom:14px; right:-10px;" data-note="Har baar jab tum busy schedule se time nikalti ho, mera dil thoda aur tumhara ho jaata hai 💕">💗
+      <span class="heart-note"></span>
+    </button>
+  </div>
+</section>
+
+<!-- 4. WALKING + HEALTH -->
+<section class="entry-wrap">
+  <div class="entry" data-reveal style="position:relative;">
+    <span class="entry-tag">chauthi baat</span>
+    <h2>Kal jab tumhari tabiyat kharab thi</h2>
+    <p>Aisa nahi hai ki mujhe tumhare paidal chalne ke struggles ka andaza nahi — main tumhari is mehnat ki dil se respect karta hoon.</p>
+    <p>Par kal raat, jab tumhara sir dukh raha tha aur tumhe bukhar jaisa lag raha tha, tab main apne mood swings mein itna khoya hua tha ki main tumse thik se, care se baat tak nahi kar paaya. Bas so jaane ko keh diya — jaise tumhari tabiyat matter hi nahi karti.</p>
+    <p>Yeh soch kar hi bura lag raha hai. Tum bimaar thi aur mujhe tumhare paas hona chahiye tha, na ki chid-chida.</p>
+    <button class="hidden-heart" style="top:-14px; right:14px;" data-note="Agli baar, jab bhi tumhari tabiyat kharab hogi, main sabse pehle tumhare paas hounga 🩹">💗
+      <span class="heart-note"></span>
+    </button>
+  </div>
+</section>
+
+<!-- 5. PERFECT ROBOT -->
+<section class="entry-wrap">
+  <div class="entry robot-entry" data-reveal style="position:relative;">
+    <span class="entry-tag">akhri baat, sabse zaroori</span>
+    <h2>Mujhe "perfect robot" nahi chahiye</h2>
+    <p>Mere chid-chidepan ki wajah se tum itni hurt ho gayi ki tumne keh diya ki agli baar se tum apne saare emotions side mein rakh kar bas mere according act kar logi, taaki koi jhagda hi na ho.</p>
+    <p>Meri jaan, <span class="robot-strike">ek emotionless perfect robot</span> — mujhe wo kabhi nahi chahiye. Main tumhari har care, har koshish ko deeply value karta hoon. Mujhe tumhare <strong>saare raw emotions</strong> chahiye, tumhari <strong>sweet teasing</strong> chahiye, tumhari <strong>nok-jhok</strong> chahiye — kyunki yahi sab toh humare pyaar ko sacha banata hai.</p>
+    <p>Maine sirf mood swings mein aakar bura behave kiya — lekin tum, poori tum, mere liye meri poori duniya ho.</p>
+    <button class="hidden-heart" style="bottom:14px; left:14px;" data-note="Raw tum, teasing tum, gussa wali tum — sab kuch mujhe pasand hai. Robot mat banna, please 🤍">💗
+      <span class="heart-note"></span>
+    </button>
+  </div>
+</section>
+
+<!-- MEMORIES -->
+<section class="memories">
+  <h2>Chhoti chhoti yaadein</h2>
+  <span class="script">jo mujhe hamesha muskura deti hain</span>
+  <div class="memory-grid">
+    <div class="memory-card"><div class="memory-emoji">🥟</div><p>Un bache paison se khaaye momos, sabse zyada tasty the</p></div>
+    <div class="memory-card"><div class="memory-emoji">🚶‍♀️</div><p>Dhoop-barish mein bhi paidal chalna, bina complain kiye</p></div>
+    <div class="memory-card"><div class="memory-emoji">🎧</div><p>Apne liye earphones nahi liye, mere liye gift liya</p></div>
+    <div class="memory-card"><div class="memory-emoji">📚</div><p>Busy schedule se chura ke college aana, sirf milne ke liye</p></div>
+  </div>
+</section>
+
+<!-- FORGIVE GAME -->
+<section class="forgive-section">
+  <h2>Toh... kya tum mujhe maaf karogi?</h2>
+  <p class="sub">Ek button dabana bohot easy hai, please usi wale par click karna 🙈</p>
+  <div class="forgive-btns" id="forgiveBtns">
+    <button class="btn-yes" id="yesBtn">Haan, maaf kiya 💗</button>
+    <button class="btn-no" id="noBtn">Nahi</button>
+  </div>
+
+  <div class="promises">
+    <div class="promise-card">🌙 <span>Bad mood mein bhi, tumse pyaar se baat karunga</span></div>
+    <div class="promise-card">🩹 <span>Jab tum bimaar ho, main pehle tumhari care karunga</span></div>
+    <div class="promise-card">💗 <span>Tumhare emotions ko kabhi chhupne nahi dunga</span></div>
+    <div class="promise-card">🥟 <span>Tumhare sacrifices ko kabhi halke mein nahi lunga</span></div>
+  </div>
+</section>
+
+<footer>banaya gaya, pure dil se, sirf tumhare liye 🤍</footer>
+
+<!-- FINAL MODAL -->
+<div id="finalModal">
+  <div class="modal-card">
+    <span class="script">Thank you, meri jaan 🥹</span>
+    <p>Tumhare bina main adhoora hoon.<br>I love you — raw, real, aur bina kisi shart ke. 💌<br><br>P.S. tumne <span id="eggFinalCount">0</span>/6 chhupe hue dil dhoonde — baaki agli baar milke dhoondenge 😌</p>
+    <button class="modal-close" id="modalClose">🤍</button>
+  </div>
+</div>
+
+<div id="confetti-layer"></div>
+
+<script>
+  // ---------- Typing hero title ----------
+  const fullTitle = "Sorry, meri jaan.";
+  const typedText = document.getElementById('typedText');
+  let ti = 0;
+  function typeTitle(){
+    if(ti <= fullTitle.length){
+      typedText.textContent = fullTitle.slice(0, ti);
+      ti++;
+      setTimeout(typeTitle, 65);
+    }
+  }
+  typeTitle();
+
+  // ---------- Envelope open ----------
+  const envelope = document.getElementById('envelope');
+  const toggleEnv = () => envelope.classList.toggle('open');
+  envelope.addEventListener('click', toggleEnv);
+  envelope.addEventListener('keypress', (e) => { if(e.key==='Enter'||e.key===' ') toggleEnv(); });
+
+  // ---------- Ambient drifting hearts (whole page, lightweight) ----------
+  const ambient = document.getElementById('ambient');
+  const heartChars = ['💗','💕','🤍','🌸'];
+  for(let i=0;i<16;i++){
+    const el = document.createElement('span');
+    el.className = 'drift';
+    el.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+    el.style.left = Math.random()*100 + '%';
+    el.style.animationDuration = (14 + Math.random()*14) + 's';
+    el.style.animationDelay = (Math.random()*18) + 's';
+    el.style.fontSize = (12 + Math.random()*14) + 'px';
+    ambient.appendChild(el);
+  }
+
+  // ---------- Scroll reveal ----------
+  const entries = document.querySelectorAll('[data-reveal]');
+  const io = new IntersectionObserver((items) => {
+    items.forEach(item => { if(item.isIntersecting) item.target.classList.add('in'); });
+  }, { threshold: 0.18 });
+  entries.forEach(e => io.observe(e));
+
+  // ---------- Footprint trail ----------
+  const footpath = document.getElementById('footpath');
+  const footSVG = (flip) => `<svg viewBox="0 0 24 24" fill="currentColor" style="transform:scaleX(${flip?-1:1})">
+      <ellipse cx="12" cy="7" rx="4.2" ry="6" />
+      <ellipse cx="6.5" cy="17" rx="1.6" ry="2.2" />
+      <ellipse cx="10" cy="19.5" rx="1.4" ry="2" />
+      <ellipse cx="14" cy="19.5" rx="1.4" ry="2" />
+      <ellipse cx="17.5" cy="17" rx="1.6" ry="2.2" />
+    </svg>`;
+  const totalFootprints = 26;
+  const footprintEls = [];
+  for(let i=0;i<totalFootprints;i++){
+    const fp = document.createElement('div');
+    fp.className = 'footprint';
+    fp.innerHTML = footSVG(i % 2 === 0);
+    const zigzag = (i % 2 === 0) ? 6 : -6;
+    fp.style.left = `calc(${(i % 2 === 0) ? '8%' : '14%'} + ${zigzag}px)`;
+    fp.style.top = (i / totalFootprints * 100) + '%';
+    footpath.appendChild(fp);
+    footprintEls.push(fp);
+  }
+
+  // ---------- Sorry meter + footprints, driven by scroll ----------
+  const meterFill = document.getElementById('meterFill');
+  const meterPct = document.getElementById('meterPct');
+  const meterLabel = document.getElementById('meterLabel');
+  const meterStages = [
+    [0, "Sorry-meter: filling up..."],
+    [25, "Thoda thoda maaf ho rahi ho? 👀"],
+    [55, "Aur thoda sa sorry aa raha hai..."],
+    [80, "Almost wahi, meri jaan 🥺"],
+    [98, "Bas ek button dabana baaki hai 💗"]
+  ];
+  function updateScrollEffects(){
+    const scrollY = window.scrollY;
+    const docHeight = document.body.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? Math.min(scrollY / docHeight, 1) : 0;
+
+    const visibleCount = Math.floor(progress * totalFootprints * 1.15);
+    footprintEls.forEach((fp, i) => { if(i < visibleCount) fp.classList.add('show'); });
+
+    const pct = Math.round(progress * 100);
+    meterFill.style.width = pct + '%';
+    meterPct.textContent = pct + '%';
+    let label = meterStages[0][1];
+    for(const [threshold, text] of meterStages){ if(pct >= threshold) label = text; }
+    meterLabel.textContent = label;
+  }
+  window.addEventListener('scroll', updateScrollEffects, { passive:true });
+  updateScrollEffects();
+
+  // ---------- Hidden hearts easter eggs ----------
+  const hiddenHearts = document.querySelectorAll('.hidden-heart');
+  const eggCountEl = document.getElementById('eggCount');
+  const eggFinalCountEl = document.getElementById('eggFinalCount');
+  let eggsFound = 0;
+  hiddenHearts.forEach(h => {
+    const note = h.querySelector('.heart-note');
+    note.textContent = h.getAttribute('data-note');
+    h.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if(!h.classList.contains('found')){
+        h.classList.add('found');
+        eggsFound++;
+        eggCountEl.textContent = eggsFound;
+        eggFinalCountEl.textContent = eggsFound;
+        miniHeartBurst(h);
+      } else {
+        h.classList.remove('found');
+      }
+    });
+  });
+
+  function miniHeartBurst(el){
+    const rect = el.getBoundingClientRect();
+    for(let i=0;i<8;i++){
+      const p = document.createElement('div');
+      p.textContent = '💗';
+      p.style.position = 'fixed';
+      p.style.left = rect.left + rect.width/2 + 'px';
+      p.style.top = rect.top + 'px';
+      p.style.fontSize = '14px';
+      p.style.pointerEvents = 'none';
+      p.style.zIndex = 65;
+      document.body.appendChild(p);
+      const angle = (Math.random()*Math.PI) - Math.PI/2 - Math.PI/2;
+      const dist = 40 + Math.random()*40;
+      p.animate([
+        { transform:'translate(0,0)', opacity:1 },
+        { transform:`translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist - 30}px)`, opacity:0 }
+      ], { duration: 700 + Math.random()*300, easing:'ease-out' });
+      setTimeout(()=> p.remove(), 1100);
+    }
+  }
+
+  // ---------- Forgive game: "Nahi" dodges ----------
+  const forgiveBtns = document.getElementById('forgiveBtns');
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+  let dodgeCount = 0;
+  function dodgeNo(){
+    const wrapRect = forgiveBtns.getBoundingClientRect();
+    const btnRect = noBtn.getBoundingClientRect();
+    const maxX = wrapRect.width - btnRect.width;
+    const maxY = 60;
+    const newX = Math.random() * maxX - maxX/2;
+    const newY = Math.random() * maxY - maxY/2;
+    noBtn.style.position = 'relative';
+    noBtn.style.transform = `translate(${newX}px, ${newY}px)`;
+    dodgeCount++;
+    const dodgeTexts = ["Nahi 🙈","Ek baar aur try karo?","Yahaan nahi!","Haha nahi milega","Sirf 'Haan' hi kaam karega 💗"];
+    noBtn.textContent = dodgeTexts[Math.min(dodgeCount-1, dodgeTexts.length-1)];
+    if(dodgeCount >= 4){ yesBtn.style.fontSize = '1.15rem'; yesBtn.style.padding = '18px 42px'; }
+  }
+  noBtn.addEventListener('mouseenter', dodgeNo);
+  noBtn.addEventListener('click', (e) => { e.preventDefault(); dodgeNo(); });
+  noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); dodgeNo(); });
+
+  // ---------- Yes: confetti + modal ----------
+  const finalModal = document.getElementById('finalModal');
+  const modalClose = document.getElementById('modalClose');
+  const confettiLayer = document.getElementById('confetti-layer');
+  const confettiColors = ['#C6577E','#D9A441','#F3D2DD','#932F52','#FBF2EA'];
+
+  yesBtn.addEventListener('click', () => {
+    burstConfetti();
+    finalModal.classList.add('show');
+  });
+  modalClose.addEventListener('click', () => finalModal.classList.remove('show'));
+  finalModal.addEventListener('click', (e) => { if(e.target === finalModal) finalModal.classList.remove('show'); });
+
+  function burstConfetti(){
+    for(let i=0;i<80;i++){
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      const size = 6 + Math.random()*8;
+      piece.style.width = size + 'px';
+      piece.style.height = (size*0.4) + 'px';
+      piece.style.background = confettiColors[Math.floor(Math.random()*confettiColors.length)];
+      piece.style.left = Math.random()*100 + 'vw';
+      const duration = 2.4 + Math.random()*1.8;
+      const rotate = Math.random()*720 - 360;
+      piece.animate([
+        { transform: `translateY(0) rotate(0deg)`, opacity:1 },
+        { transform: `translateY(100vh) rotate(${rotate}deg)`, opacity:0.9 }
+      ], { duration: duration*1000, easing:'cubic-bezier(.2,.6,.4,1)' });
+      confettiLayer.appendChild(piece);
+      setTimeout(()=> piece.remove(), duration*1000 + 100);
+    }
+  }
+</script>
+
+</body>
+</html>
